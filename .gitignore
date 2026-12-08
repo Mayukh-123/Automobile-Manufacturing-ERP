@@ -1,0 +1,24 @@
+# Maven
+target/
+
+# Java compiled files
+*.class
+
+# Logs
+*.log
+logs/
+
+# IDE settings
+.idea/
+*.iml
+.vscode/
+
+# Environment variables and credentials
+.env
+.env.*
+*.secret
+*.credentials
+
+# Operating system files
+Thumbs.db
+.DS_Store
