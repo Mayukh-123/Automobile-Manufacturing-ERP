@@ -1,4 +1,4 @@
--- Automobile Manufacturing ERP: starter sample data
+﻿-- Automobile Manufacturing ERP: starter sample data
 -- Database: manufacturing_erp
 -- Run this script ONCE on a newly created schema.
 -- Prices and records are fictional demonstration data in INR.
@@ -46,47 +46,62 @@ model_status = VALUES(model_status);
 
 -- 4. Component categories
 INSERT INTO component_categories (category_name) VALUES
-('Body and Chassis'),
-('Wheels and Brakes'),
-('Electrical and Electronics'),
-('Interior'),
-('EV Powertrain'),
-('Diesel Powertrain')
-ON DUPLICATE KEY UPDATE category_name = VALUES(category_name);
+('Hardware and Fasteners'),
+('Wiring and Electrical'),
+('Interior and Cabin'),
+('Body and Exterior'),
+('Wheels, Tyres and Braking'),
+('Mechanical and Powertrain'),
+('Fluids and Consumables')
+ON DUPLICATE KEY UPDATE
+category_name = VALUES(category_name);
 
--- 5. Components: common components plus model-specific powertrain parts
+-- 5. Components: 23 representative components across seven categories
+
 INSERT INTO components
 (category_id, component_code, component_name, unit_of_measure, standard_cost, reorder_level, component_status)
-SELECT cc.category_id, x.component_code, x.component_name, x.unit_of_measure,
-       x.standard_cost, x.reorder_level, 'ACTIVE'
+SELECT cc.category_id, x.component_code, x.component_name,
+       x.unit_of_measure, x.standard_cost, x.reorder_level, 'ACTIVE'
 FROM (
-    SELECT 'Body and Chassis' AS category_name, 'CMP-CHS-001' AS component_code, 'Vehicle chassis frame' AS component_name, 'PCS' AS unit_of_measure, 85000.00 AS standard_cost, 5.000 AS reorder_level
-    UNION ALL SELECT 'Body and Chassis', 'CMP-BDY-001', 'Body shell assembly', 'PCS', 110000.00, 5.000
-    UNION ALL SELECT 'Wheels and Brakes', 'CMP-WHL-001', 'Alloy wheel rim', 'PCS', 6500.00, 20.000
-    UNION ALL SELECT 'Wheels and Brakes', 'CMP-TYR-001', 'Radial tyre', 'PCS', 4800.00, 20.000
-    UNION ALL SELECT 'Wheels and Brakes', 'CMP-BRK-001', 'Brake system assembly', 'SET', 18000.00, 5.000
-    UNION ALL SELECT 'Electrical and Electronics', 'CMP-LGT-001', 'LED headlamp unit', 'PCS', 7200.00, 10.000
-    UNION ALL SELECT 'Electrical and Electronics', 'CMP-WIR-001', 'Vehicle wiring harness', 'PCS', 12500.00, 5.000
-    UNION ALL SELECT 'Electrical and Electronics', 'CMP-INF-001', 'Infotainment unit', 'PCS', 16000.00, 5.000
-    UNION ALL SELECT 'Interior', 'CMP-SEA-001', 'Seat assembly', 'PCS', 9500.00, 25.000
-    UNION ALL SELECT 'Interior', 'CMP-GLS-001', 'Front windshield', 'PCS', 8500.00, 5.000
-    UNION ALL SELECT 'EV Powertrain', 'CMP-EVM-001', 'Electric traction motor', 'PCS', 125000.00, 2.000
-    UNION ALL SELECT 'EV Powertrain', 'CMP-BAT-001', 'Lithium-ion battery pack', 'PCS', 320000.00, 2.000
-    UNION ALL SELECT 'EV Powertrain', 'CMP-INV-001', 'Motor inverter', 'PCS', 42000.00, 2.000
-    UNION ALL SELECT 'EV Powertrain', 'CMP-OBC-001', 'On-board charger', 'PCS', 28000.00, 2.000
-    UNION ALL SELECT 'Diesel Powertrain', 'CMP-DEN-001', 'Diesel engine assembly', 'PCS', 185000.00, 2.000
-    UNION ALL SELECT 'Diesel Powertrain', 'CMP-FUT-001', 'Diesel fuel tank', 'PCS', 12000.00, 3.000
-    UNION ALL SELECT 'Diesel Powertrain', 'CMP-EXH-001', 'Exhaust system assembly', 'PCS', 22000.00, 3.000
-    UNION ALL SELECT 'Diesel Powertrain', 'CMP-TRN-001', 'Diesel transmission assembly', 'PCS', 65000.00, 2.000
+    SELECT 'Body and Exterior' AS category_name, 'CMP-CHS-001' AS component_code, 'Vehicle chassis frame' AS component_name, 'PCS' AS unit_of_measure, 85000.00 AS standard_cost, 5.000 AS reorder_level
+    UNION ALL SELECT 'Body and Exterior', 'CMP-BDY-001', 'Body shell assembly', 'PCS', 110000.00, 5.000
+    UNION ALL SELECT 'Body and Exterior', 'CMP-GLS-001', 'Front windshield', 'PCS', 8500.00, 5.000
+
+    UNION ALL SELECT 'Wheels, Tyres and Braking', 'CMP-WHL-001', 'Alloy wheel rim', 'PCS', 6500.00, 20.000
+    UNION ALL SELECT 'Wheels, Tyres and Braking', 'CMP-TYR-001', 'Radial tyre', 'PCS', 4800.00, 20.000
+    UNION ALL SELECT 'Wheels, Tyres and Braking', 'CMP-BRK-001', 'Brake system assembly', 'SET', 18000.00, 5.000
+
+    UNION ALL SELECT 'Wiring and Electrical', 'CMP-LGT-001', 'LED headlamp unit', 'PCS', 7200.00, 10.000
+    UNION ALL SELECT 'Wiring and Electrical', 'CMP-WIR-001', 'Vehicle wiring harness', 'PCS', 12500.00, 5.000
+    UNION ALL SELECT 'Wiring and Electrical', 'CMP-INF-001', 'Infotainment unit', 'PCS', 16000.00, 5.000
+
+    UNION ALL SELECT 'Interior and Cabin', 'CMP-SEA-001', 'Seat assembly', 'PCS', 9500.00, 25.000
+    UNION ALL SELECT 'Interior and Cabin', 'CMP-DASH-001', 'Dashboard Assembly', 'SET', 8500.00, 5.000
+
+    UNION ALL SELECT 'Mechanical and Powertrain', 'CMP-EVM-001', 'Electric traction motor', 'PCS', 125000.00, 2.000
+    UNION ALL SELECT 'Mechanical and Powertrain', 'CMP-BAT-001', 'Lithium-ion battery pack', 'PCS', 320000.00, 2.000
+    UNION ALL SELECT 'Mechanical and Powertrain', 'CMP-INV-001', 'Motor inverter', 'PCS', 42000.00, 2.000
+    UNION ALL SELECT 'Mechanical and Powertrain', 'CMP-OBC-001', 'On-board charger', 'PCS', 28000.00, 2.000
+    UNION ALL SELECT 'Mechanical and Powertrain', 'CMP-DEN-001', 'Diesel engine assembly', 'PCS', 185000.00, 2.000
+    UNION ALL SELECT 'Mechanical and Powertrain', 'CMP-FUT-001', 'Diesel fuel tank', 'PCS', 12000.00, 3.000
+    UNION ALL SELECT 'Mechanical and Powertrain', 'CMP-EXH-001', 'Exhaust system assembly', 'PCS', 22000.00, 3.000
+    UNION ALL SELECT 'Mechanical and Powertrain', 'CMP-TRN-001', 'Diesel transmission assembly', 'PCS', 65000.00, 2.000
+
+    UNION ALL SELECT 'Hardware and Fasteners', 'CMP-FAS-001', 'Fastener Kit', 'KIT', 2500.00, 10.000
+    UNION ALL SELECT 'Hardware and Fasteners', 'CMP-MNT-001', 'Mounting Bracket Set', 'SET', 1200.00, 10.000
+
+    UNION ALL SELECT 'Fluids and Consumables', 'CMP-OIL-001', 'Engine Oil', 'L', 450.00, 20.000
+    UNION ALL SELECT 'Fluids and Consumables', 'CMP-CLT-001', 'Coolant', 'L', 300.00, 20.000
 ) AS x
-JOIN component_categories cc ON cc.category_name = x.category_name
+JOIN component_categories cc
+    ON cc.category_name = x.category_name
 ON DUPLICATE KEY UPDATE
+category_id = VALUES(category_id),
 component_name = VALUES(component_name),
 unit_of_measure = VALUES(unit_of_measure),
 standard_cost = VALUES(standard_cost),
 reorder_level = VALUES(reorder_level),
 component_status = VALUES(component_status);
-
 -- 6. Fictional suppliers
 INSERT INTO suppliers
 (supplier_code, supplier_name, contact_person, phone, email, address, supplier_status)
@@ -223,3 +238,4 @@ SELECT COUNT(*) AS opening_stock_movements
 FROM stock_movements
 WHERE movement_type = 'ADJUSTMENT'
   AND movement_date = '2026-12-08 00:00:00';
+
