@@ -54,6 +54,12 @@ public class DBConnection {
     public static Connection getConnection()
             throws SQLException {
 
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new SQLException("MySQL JDBC Driver not found!", e);
+        }
+
         return DriverManager.getConnection(
             properties.getProperty("db.url"),
             properties.getProperty("db.username"),
